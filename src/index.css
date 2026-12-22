@@ -7,6 +7,242 @@
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
+/* Pastel App Color Themes — Light Mode Defaults */
+:root,
+:root[data-color-theme="lavender"] {
+  --tk-bg-from: #f7f6ff;
+  --tk-bg-via: #ece9fe;
+  --tk-bg-to: #dad4fc;
+  --tk-accent: #5446d9;
+  --tk-accent-hover: #4638c7;
+  --tk-accent-soft: #eef0ff;
+  --tk-accent-soft-hover: #e1e4ff;
+  --tk-accent-text: #4b3cc4;
+  --tk-accent-active-text: #312594;
+  --tk-accent-border: #d5d0f9;
+  --tk-chat-bg: #4f41d4;
+  --tk-bubble-in: #675ae0;
+  --tk-shadow-accent: rgba(79, 70, 229, 0.22);
+}
+
+:root[data-color-theme="blush"] {
+  --tk-bg-from: #fff6f8;
+  --tk-bg-via: #fde8ee;
+  --tk-bg-to: #f9d2de;
+  --tk-accent: #c24a72;
+  --tk-accent-hover: #ab3c61;
+  --tk-accent-soft: #fff0f4;
+  --tk-accent-soft-hover: #fce0e8;
+  --tk-accent-text: #9d3257;
+  --tk-accent-active-text: #7a2141;
+  --tk-accent-border: #f3c4d3;
+  --tk-chat-bg: #b44269;
+  --tk-bubble-in: #c95d82;
+  --tk-shadow-accent: rgba(180, 66, 105, 0.22);
+}
+
+:root[data-color-theme="sage"] {
+  --tk-bg-from: #f4faf6;
+  --tk-bg-via: #e4f2e9;
+  --tk-bg-to: #cee6d7;
+  --tk-accent: #3e7a60;
+  --tk-accent-hover: #326650;
+  --tk-accent-soft: #edf7f1;
+  --tk-accent-soft-hover: #dceddf;
+  --tk-accent-text: #2c5e48;
+  --tk-accent-active-text: #1f4735;
+  --tk-accent-border: #bddcc8;
+  --tk-chat-bg: #366e56;
+  --tk-bubble-in: #4a856b;
+  --tk-shadow-accent: rgba(54, 110, 86, 0.22);
+}
+
+:root[data-color-theme="sky"] {
+  --tk-bg-from: #f3f9ff;
+  --tk-bg-via: #e3f0fd;
+  --tk-bg-to: #c8e0fa;
+  --tk-accent: #2f6fb5;
+  --tk-accent-hover: #255c99;
+  --tk-accent-soft: #edf5ff;
+  --tk-accent-soft-hover: #dae9fc;
+  --tk-accent-text: #235891;
+  --tk-accent-active-text: #184270;
+  --tk-accent-border: #bdd6f3;
+  --tk-chat-bg: #2b65a6;
+  --tk-bubble-in: #417cc0;
+  --tk-shadow-accent: rgba(43, 101, 166, 0.22);
+}
+
+:root[data-color-theme="peach"] {
+  --tk-bg-from: #fff8f4;
+  --tk-bg-via: #fdebe1;
+  --tk-bg-to: #fad6c2;
+  --tk-accent: #c4623e;
+  --tk-accent-hover: #aa5130;
+  --tk-accent-soft: #fff2eb;
+  --tk-accent-soft-hover: #fce3d5;
+  --tk-accent-text: #9c4727;
+  --tk-accent-active-text: #78331a;
+  --tk-accent-border: #f3c8b0;
+  --tk-chat-bg: #b85836;
+  --tk-bubble-in: #cc6f4e;
+  --tk-shadow-accent: rgba(184, 88, 54, 0.22);
+}
+
+:root[data-color-theme="mint"] {
+  --tk-bg-from: #f2fbfa;
+  --tk-bg-via: #def4f1;
+  --tk-bg-to: #c1e9e3;
+  --tk-accent: #277f79;
+  --tk-accent-hover: #1f6964;
+  --tk-accent-soft: #ebf8f6;
+  --tk-accent-soft-hover: #d5efeb;
+  --tk-accent-text: #1d645f;
+  --tk-accent-active-text: #134a46;
+  --tk-accent-border: #b3e0da;
+  --tk-chat-bg: #24746f;
+  --tk-bubble-in: #388b85;
+  --tk-shadow-accent: rgba(36, 116, 111, 0.22);
+}
+
+:root[data-color-theme="lilac"] {
+  --tk-bg-from: #fbf6ff;
+  --tk-bg-via: #f2e6fa;
+  --tk-bg-to: #e5cdf2;
+  --tk-accent: #7e4d9e;
+  --tk-accent-hover: #6a3e87;
+  --tk-accent-soft: #f5eefb;
+  --tk-accent-soft-hover: #eadcf5;
+  --tk-accent-text: #62377e;
+  --tk-accent-active-text: #492561;
+  --tk-accent-border: #d8bde8;
+  --tk-chat-bg: #714390;
+  --tk-bubble-in: #8759a6;
+  --tk-shadow-accent: rgba(113, 67, 144, 0.22);
+}
+
+/* Pastel App Color Themes — Dark Mode Companions */
+.dark,
+.dark[data-color-theme="lavender"] {
+  --tk-bg-from: #0c0a18;
+  --tk-bg-via: #120e24;
+  --tk-bg-to: #181333;
+  --tk-accent: #6c5ce7;
+  --tk-accent-hover: #5a4ad4;
+  --tk-accent-soft: #27214c;
+  --tk-accent-soft-hover: #322a60;
+  --tk-accent-text: #c7d2fe;
+  --tk-accent-active-text: #ffffff;
+  --tk-accent-border: #382f68;
+  --tk-chat-bg: #1e1848;
+  --tk-bubble-in: #312872;
+  --tk-bubble-out-dark: #2b245d;
+  --tk-card-bg: #171429;
+  --tk-shadow-accent: rgba(0, 0, 0, 0.52);
+}
+
+.dark[data-color-theme="blush"] {
+  --tk-bg-from: #140b10;
+  --tk-bg-via: #1d1018;
+  --tk-bg-to: #291622;
+  --tk-accent: #d45d86;
+  --tk-accent-hover: #c04c74;
+  --tk-accent-soft: #3c1f2f;
+  --tk-accent-soft-hover: #4b273b;
+  --tk-accent-text: #f9cbd9;
+  --tk-accent-active-text: #ffffff;
+  --tk-accent-border: #552b42;
+  --tk-chat-bg: #361928;
+  --tk-bubble-in: #552940;
+  --tk-bubble-out-dark: #472135;
+  --tk-card-bg: #20121a;
+}
+
+.dark[data-color-theme="sage"] {
+  --tk-bg-from: #0a120e;
+  --tk-bg-via: #101d16;
+  --tk-bg-to: #16291f;
+  --tk-accent: #529c7b;
+  --tk-accent-hover: #438969;
+  --tk-accent-soft: #1c3629;
+  --tk-accent-soft-hover: #254636;
+  --tk-accent-text: #c2e8d4;
+  --tk-accent-active-text: #ffffff;
+  --tk-accent-border: #2c523f;
+  --tk-chat-bg: #172e23;
+  --tk-bubble-in: #264a39;
+  --tk-bubble-out-dark: #1f3d2f;
+  --tk-card-bg: #111f18;
+}
+
+.dark[data-color-theme="sky"] {
+  --tk-bg-from: #091019;
+  --tk-bg-via: #0f1928;
+  --tk-bg-to: #16253b;
+  --tk-accent: #4c8fd6;
+  --tk-accent-hover: #3c7ec4;
+  --tk-accent-soft: #1a304d;
+  --tk-accent-soft-hover: #233f63;
+  --tk-accent-text: #c4dcf7;
+  --tk-accent-active-text: #ffffff;
+  --tk-accent-border: #294870;
+  --tk-chat-bg: #142842;
+  --tk-bubble-in: #23446e;
+  --tk-bubble-out-dark: #1c3759;
+  --tk-card-bg: #101b2c;
+}
+
+.dark[data-color-theme="peach"] {
+  --tk-bg-from: #140d0a;
+  --tk-bg-via: #1f140f;
+  --tk-bg-to: #2b1b14;
+  --tk-accent: #d97954;
+  --tk-accent-hover: #c66742;
+  --tk-accent-soft: #40261b;
+  --tk-accent-soft-hover: #4f3023;
+  --tk-accent-text: #fad6c5;
+  --tk-accent-active-text: #ffffff;
+  --tk-accent-border: #5c3829;
+  --tk-chat-bg: #361f16;
+  --tk-bubble-in: #573324;
+  --tk-bubble-out-dark: #47291c;
+  --tk-card-bg: #1f140f;
+}
+
+.dark[data-color-theme="mint"] {
+  --tk-bg-from: #081312;
+  --tk-bg-via: #0e1f1e;
+  --tk-bg-to: #142d2b;
+  --tk-accent: #3ea39c;
+  --tk-accent-hover: #328e88;
+  --tk-accent-soft: #183a38;
+  --tk-accent-soft-hover: #204a47;
+  --tk-accent-text: #bceae6;
+  --tk-accent-active-text: #ffffff;
+  --tk-accent-border: #275854;
+  --tk-chat-bg: #13302e;
+  --tk-bubble-in: #214e4b;
+  --tk-bubble-out-dark: #1b403e;
+  --tk-card-bg: #0f2120;
+}
+
+.dark[data-color-theme="lilac"] {
+  --tk-bg-from: #120b17;
+  --tk-bg-via: #1b1123;
+  --tk-bg-to: #251731;
+  --tk-accent: #9b69bd;
+  --tk-accent-hover: #8856ab;
+  --tk-accent-soft: #332042;
+  --tk-accent-soft-hover: #412954;
+  --tk-accent-text: #e4cbf5;
+  --tk-accent-active-text: #ffffff;
+  --tk-accent-border: #4d3163;
+  --tk-chat-bg: #2b1a38;
+  --tk-bubble-in: #452b5a;
+  --tk-bubble-out-dark: #38224a;
+  --tk-card-bg: #1b1224;
+}
+
 @layer base {
   html {
     font-family: var(--font-sans);
@@ -19,6 +255,14 @@
   .tabular-nums {
     font-variant-numeric: tabular-nums;
   }
+}
+
+.tk-backdrop {
+  background: linear-gradient(135deg, var(--tk-bg-from) 0%, var(--tk-bg-via) 50%, var(--tk-bg-to) 100%);
+}
+
+.tk-dock-scrim {
+  background: linear-gradient(to top, var(--tk-chat-bg) 0%, color-mix(in srgb, var(--tk-chat-bg) 78%, transparent) 58%, transparent 100%);
 }
 
 /* Subtle custom scrollbars for dense message streams */

@@ -135,8 +135,8 @@ export const UploadWorkspace: React.FC<UploadWorkspaceProps> = ({
   };
 
   const containerClasses = isModal
-    ? 'w-full max-w-2xl bg-white dark:bg-[#171429] border border-white/80 dark:border-indigo-950/60 rounded-[26px] shadow-[0_24px_60px_rgba(79,70,229,0.22)] overflow-hidden'
-    : 'w-full max-w-2xl mx-auto bg-white dark:bg-[#171429] border border-white/80 dark:border-indigo-950/60 rounded-[26px] shadow-[0_20px_50px_rgba(79,70,229,0.1)] overflow-hidden';
+    ? 'w-full max-w-2xl bg-white dark:bg-[var(--tk-card-bg)] border border-white/80 dark:border-[var(--tk-accent-border)] rounded-[26px] shadow-[0_24px_60px_var(--tk-shadow-accent)] overflow-hidden'
+    : 'w-full max-w-2xl mx-auto bg-white dark:bg-[var(--tk-card-bg)] border border-white/80 dark:border-[var(--tk-accent-border)] rounded-[26px] shadow-[0_20px_50px_var(--tk-shadow-accent)] overflow-hidden';
 
   return (
     <div className={containerClasses}>
@@ -172,7 +172,7 @@ export const UploadWorkspace: React.FC<UploadWorkspaceProps> = ({
               }}
               className={`px-3.5 py-1.5 text-xs font-medium rounded-full transition-colors whitespace-nowrap shrink-0 ${
                 activeTab === 'files'
-                  ? 'bg-[#5446D9] text-white shadow-xs'
+                  ? 'bg-[var(--tk-accent)] text-white shadow-xs'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
               }`}
             >
@@ -186,7 +186,7 @@ export const UploadWorkspace: React.FC<UploadWorkspaceProps> = ({
               }}
               className={`px-3.5 py-1.5 text-xs font-medium rounded-full transition-colors whitespace-nowrap shrink-0 ${
                 activeTab === 'paste'
-                  ? 'bg-[#5446D9] text-white shadow-xs'
+                  ? 'bg-[var(--tk-accent)] text-white shadow-xs'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
               }`}
             >
@@ -201,7 +201,7 @@ export const UploadWorkspace: React.FC<UploadWorkspaceProps> = ({
                 onClick={() => setImportMode('merge')}
                 className={`px-3 py-1.5 text-xs font-medium rounded-full transition-colors whitespace-nowrap shrink-0 ${
                   importMode === 'merge'
-                    ? 'bg-[#5446D9] text-white shadow-xs'
+                    ? 'bg-[var(--tk-accent)] text-white shadow-xs'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
                 }`}
               >
@@ -212,7 +212,7 @@ export const UploadWorkspace: React.FC<UploadWorkspaceProps> = ({
                 onClick={() => setImportMode('replace')}
                 className={`px-3 py-1.5 text-xs font-medium rounded-full transition-colors whitespace-nowrap shrink-0 ${
                   importMode === 'replace'
-                    ? 'bg-[#5446D9] text-white shadow-xs'
+                    ? 'bg-[var(--tk-accent)] text-white shadow-xs'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
                 }`}
               >
@@ -236,8 +236,8 @@ export const UploadWorkspace: React.FC<UploadWorkspaceProps> = ({
             }}
             className={`border border-dashed rounded-2xl p-8 text-center transition-colors ${
               isDragging
-                ? 'border-[#5446D9] bg-[#EEF0FF] dark:bg-[#27214C]/60'
-                : 'border-indigo-200 dark:border-indigo-900/70 bg-[#F8F7FF] dark:bg-[#110E22] hover:border-indigo-300 dark:hover:border-indigo-700'
+                ? 'border-[var(--tk-accent)] bg-[var(--tk-accent-soft)]'
+                : 'border-[var(--tk-accent-border)] bg-[var(--tk-accent-soft)]/50 dark:bg-white/[0.03] hover:border-[var(--tk-accent)]/60'
             }`}
           >
             <input
@@ -248,7 +248,7 @@ export const UploadWorkspace: React.FC<UploadWorkspaceProps> = ({
               onChange={(e) => handleFiles(e.target.files)}
               className="hidden"
             />
-            <div className="mx-auto w-12 h-12 rounded-full bg-[#EEF0FF] dark:bg-[#27214C] flex items-center justify-center text-[#5446D9] dark:text-indigo-300 mb-3">
+            <div className="mx-auto w-12 h-12 rounded-full bg-[var(--tk-accent-soft)] flex items-center justify-center text-[var(--tk-accent-text)] mb-3">
               <Upload className="w-5 h-5" />
             </div>
             <p className="text-sm font-semibold text-slate-900 dark:text-white">
@@ -264,13 +264,13 @@ export const UploadWorkspace: React.FC<UploadWorkspaceProps> = ({
                 type="button"
                 disabled={isProcessing}
                 onClick={() => fileInputRef.current?.click()}
-                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-[#5446D9] hover:bg-[#4638C7] disabled:opacity-60 rounded-full shadow-[0_8px_20px_rgba(84,70,217,0.28)] transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-[var(--tk-accent)] hover:bg-[var(--tk-accent-hover)] disabled:opacity-60 rounded-full shadow-[0_8px_20px_var(--tk-shadow-accent)] transition-colors whitespace-nowrap shrink-0"
               >
                 <FolderOpen className="w-4 h-4" />
                 {isProcessing ? 'Processing…' : 'Select Backup Files'}
               </button>
             </div>
-            <div className="mt-5 pt-4 border-t border-indigo-100 dark:border-indigo-950/70 flex items-center justify-center gap-5 text-xs text-slate-500 dark:text-slate-400">
+            <div className="mt-5 pt-4 border-t border-[var(--tk-accent-border)]/70 flex items-center justify-center gap-5 text-xs text-slate-500 dark:text-slate-400">
               <span className="inline-flex items-center gap-1.5">
                 <FileArchive className="w-3.5 h-3.5" />
                 GDPR .zip + images
@@ -296,14 +296,14 @@ export const UploadWorkspace: React.FC<UploadWorkspaceProps> = ({
               value={pastedText}
               onChange={(e) => setPastedText(e.target.value)}
               placeholder='[{"chat_id": "03be0830...", "candidate_id": "...", "raw_content": "Hello...", "create_time": "2025-12-07 03:57:35+00:00"}]'
-              className="w-full rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#110E22] px-4 py-3 text-xs font-mono text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#5446D9]"
+              className="w-full rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 px-4 py-3 text-xs font-mono text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[var(--tk-accent)]"
             />
             <div className="flex justify-end">
               <button
                 type="button"
                 disabled={isProcessing}
                 onClick={handlePasteSubmit}
-                className="px-5 py-2.5 text-sm font-medium text-white bg-[#5446D9] hover:bg-[#4638C7] disabled:opacity-60 rounded-full shadow-[0_8px_20px_rgba(84,70,217,0.28)] transition-colors whitespace-nowrap shrink-0"
+                className="px-5 py-2.5 text-sm font-medium text-white bg-[var(--tk-accent)] hover:bg-[var(--tk-accent-hover)] disabled:opacity-60 rounded-full shadow-[0_8px_20px_var(--tk-shadow-accent)] transition-colors whitespace-nowrap shrink-0"
               >
                 {isProcessing ? 'Parsing…' : 'Parse & Organize'}
               </button>
@@ -321,7 +321,7 @@ export const UploadWorkspace: React.FC<UploadWorkspaceProps> = ({
         )}
 
         {hasExistingArchive && onExportWorkspace && (
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#F5F4FF] dark:bg-[#231E46] border border-indigo-100 dark:border-indigo-900/60 px-4 py-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[var(--tk-accent-soft)] border border-[var(--tk-accent-border)] px-4 py-3.5">
             <div className="min-w-0">
               <p className="text-xs font-semibold text-slate-900 dark:text-white">
                 Save Full Workspace Backup
@@ -334,7 +334,7 @@ export const UploadWorkspace: React.FC<UploadWorkspaceProps> = ({
             <button
               type="button"
               onClick={onExportWorkspace}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#5446D9] hover:bg-[#4638C7] rounded-full transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[var(--tk-accent)] hover:bg-[var(--tk-accent-hover)] rounded-full transition-colors whitespace-nowrap shrink-0"
             >
               <Download className="w-3.5 h-3.5" />
               Export Workspace
@@ -361,7 +361,7 @@ export const UploadWorkspace: React.FC<UploadWorkspaceProps> = ({
               type="button"
               disabled={isProcessing}
               onClick={handleLoadSample}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-[#4B3CC4] dark:text-indigo-200 bg-[#EEF0FF] hover:bg-[#E1E4FF] dark:bg-[#27214C] dark:hover:bg-[#322A60] rounded-full transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-[var(--tk-accent-text)] bg-[var(--tk-accent-soft)] hover:bg-[var(--tk-accent-soft-hover)] rounded-full transition-colors whitespace-nowrap shrink-0"
             >
               <Sparkles className="w-3.5 h-3.5" />
               Load Sample Backup

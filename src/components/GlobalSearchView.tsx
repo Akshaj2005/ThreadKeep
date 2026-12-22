@@ -82,7 +82,7 @@ export const GlobalSearchView: React.FC<GlobalSearchViewProps> = ({
   );
 
   return (
-    <div className="flex flex-col h-full min-h-0 max-h-full bg-white dark:bg-[#171429] rounded-[26px] shadow-[0_20px_50px_rgba(79,70,229,0.09)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.45)] border border-white/80 dark:border-indigo-950/60 overflow-hidden">
+    <div className="flex flex-col h-full min-h-0 max-h-full bg-white dark:bg-[var(--tk-card-bg)] rounded-[26px] shadow-[0_20px_50px_var(--tk-shadow-accent)] border border-white/80 dark:border-[var(--tk-accent-border)] overflow-hidden transition-colors duration-200">
       {/* Header */}
       <div className="px-6 md:px-8 py-6 border-b border-slate-100 dark:border-slate-800/80 shrink-0">
         <div className="max-w-4xl mx-auto space-y-4">
@@ -108,7 +108,7 @@ export const GlobalSearchView: React.FC<GlobalSearchViewProps> = ({
                   setUseRegex(false);
                   inputRef.current?.focus();
                 }}
-                className="text-xs font-medium text-[#5446D9] dark:text-indigo-300 hover:underline whitespace-nowrap shrink-0"
+                className="text-xs font-medium text-[var(--tk-accent-text)] hover:underline whitespace-nowrap shrink-0"
               >
                 Reset filters
               </button>
@@ -124,7 +124,7 @@ export const GlobalSearchView: React.FC<GlobalSearchViewProps> = ({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search dialogue, character names, actions, or keywords across every thread…"
-              className="w-full h-11 pl-11 pr-10 text-sm bg-slate-100/80 dark:bg-slate-900/90 border border-transparent focus:border-[#5446D9] rounded-full text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none"
+              className="w-full h-11 pl-11 pr-10 text-sm bg-slate-100/80 dark:bg-slate-900/90 border border-transparent focus:border-[var(--tk-accent)] rounded-full text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none"
             />
             {query && (
               <button
@@ -154,7 +154,7 @@ export const GlobalSearchView: React.FC<GlobalSearchViewProps> = ({
                     onClick={() => setSenderFilter(role)}
                     className={`px-3 py-1.5 text-xs font-medium rounded-full transition-colors whitespace-nowrap shrink-0 ${
                       senderFilter === role
-                        ? 'bg-[#5446D9] text-white shadow-xs'
+                        ? 'bg-[var(--tk-accent)] text-white shadow-xs'
                         : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
                     }`}
                   >
@@ -168,7 +168,7 @@ export const GlobalSearchView: React.FC<GlobalSearchViewProps> = ({
                 onClick={() => setHideOoc((prev) => !prev)}
                 className={`px-3 py-1.5 text-xs font-medium rounded-full border transition-colors whitespace-nowrap shrink-0 ${
                   hideOoc
-                    ? 'border-[#5446D9] bg-[#EEF0FF] text-[#4B3CC4] dark:bg-[#27214C] dark:text-indigo-200 dark:border-indigo-700'
+                    ? 'border-[var(--tk-accent)] bg-[var(--tk-accent-soft)] text-[var(--tk-accent-text)]'
                     : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
                 }`}
               >
@@ -180,7 +180,7 @@ export const GlobalSearchView: React.FC<GlobalSearchViewProps> = ({
                 onClick={() => setUseRegex((prev) => !prev)}
                 className={`px-3 py-1.5 text-xs font-mono font-medium rounded-full border transition-colors whitespace-nowrap shrink-0 ${
                   useRegex
-                    ? 'border-[#5446D9] bg-[#EEF0FF] text-[#4B3CC4] dark:bg-[#27214C] dark:text-indigo-200 dark:border-indigo-700'
+                    ? 'border-[var(--tk-accent)] bg-[var(--tk-accent-soft)] text-[var(--tk-accent-text)]'
                     : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
                 }`}
               >
@@ -235,7 +235,7 @@ export const GlobalSearchView: React.FC<GlobalSearchViewProps> = ({
                 return (
                   <div
                     key={`${thread.chatId}-${message.id}`}
-                    className="group flex items-start justify-between gap-4 py-4 px-3 rounded-2xl hover:bg-[#F5F4FF] dark:hover:bg-[#231E46] transition-colors"
+                    className="group flex items-start justify-between gap-4 py-4 px-3 rounded-2xl hover:bg-[var(--tk-accent-soft)] transition-colors"
                   >
                     <button
                       type="button"
@@ -247,7 +247,7 @@ export const GlobalSearchView: React.FC<GlobalSearchViewProps> = ({
                           {thread.title}
                         </span>
                         <span aria-hidden="true">·</span>
-                        <span className="font-medium text-[#5446D9] dark:text-indigo-300">
+                        <span className="font-medium text-[var(--tk-accent-text)]">
                           {speaker}
                         </span>
                         {message.isOoc && (
@@ -281,7 +281,7 @@ export const GlobalSearchView: React.FC<GlobalSearchViewProps> = ({
                         onClick={() => onJumpToMessage(thread.chatId, message.id)}
                         title="Open in chat"
                         aria-label="Open in chat"
-                        className="p-2 rounded-full text-[#5446D9] dark:text-indigo-300 hover:bg-white dark:hover:bg-slate-800 opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity"
+                        className="p-2 rounded-full text-[var(--tk-accent-text)] hover:bg-white dark:hover:bg-slate-800 opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity"
                       >
                         <ArrowUpRight className="w-4 h-4" />
                       </button>

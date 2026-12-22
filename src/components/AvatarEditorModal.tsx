@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Camera, Link2, Trash2, Upload, User, X } from 'lucide-react';
+import { Camera, Check, Link2, Palette, Trash2, Upload, User, X } from 'lucide-react';
 import { ChatThread } from '../types/chat';
 import { getInitials } from '../utils/formatters';
+import { COLOR_THEMES, ColorThemeId } from '../utils/themes';
 
 export type AvatarTarget = 'character' | 'user';
 
@@ -9,6 +10,8 @@ interface AvatarEditorModalProps {
   thread: ChatThread | null;
   userAvatarUrl: string | null;
   initialTarget: AvatarTarget;
+  colorTheme: ColorThemeId;
+  onChangeColorTheme: (theme: ColorThemeId) => void;
   onClose: () => void;
   onSaveCharacterAvatar: (chatId: string, url: string | undefined) => void;
   onSaveUserAvatar: (url: string | null) => void;
@@ -56,6 +59,8 @@ export const AvatarEditorModal: React.FC<AvatarEditorModalProps> = ({
   thread,
   userAvatarUrl,
   initialTarget,
+  colorTheme,
+  onChangeColorTheme,
   onClose,
   onSaveCharacterAvatar,
   onSaveUserAvatar,
@@ -132,17 +137,17 @@ export const AvatarEditorModal: React.FC<AvatarEditorModalProps> = ({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md bg-white dark:bg-[#171429] border border-white/80 dark:border-indigo-950/60 rounded-[26px] shadow-[0_24px_60px_rgba(22,16,74,0.35)] overflow-hidden"
+        className="w-full max-w-md max-h-[90dvh] flex flex-col bg-white dark:bg-[var(--tk-card-bg)] border border-white/80 dark:border-[var(--tk-accent-border)] rounded-[26px] shadow-[0_24px_60px_rgba(22,16,74,0.35)] overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 dark:border-slate-800/80">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 dark:border-slate-800/80 shrink-0">
           <div>
             <h3 className="font-display text-base font-bold text-slate-900 dark:text-white">
-              Profile Photo
+              Profile &amp; Theme
             </h3>
             <p className="text-xs text-slate-500 dark:text-slate-400 truncate max-w-[260px]">
-              {target === 'character' && thread ? thread.title : 'Shown across all your chats'}
+              {target === 'character' && thread ? thread.title : 'Personalize your photo and app colors'}
             </p>
           </div>
           <button
@@ -155,7 +160,7 @@ export const AvatarEditorModal: React.FC<AvatarEditorModalProps> = ({
           </button>
         </div>
 
-        <div className="p-6 space-y-5">
+        <div className="p-6 space-y-5 overflow-y-auto overscroll-contain">
           {/* Switch between current chat character & your own profile */}
           {thread && (
             <div className="grid grid-cols-2 gap-1 p-1 bg-slate-100 dark:bg-slate-900/90 rounded-full">
@@ -164,7 +169,7 @@ export const AvatarEditorModal: React.FC<AvatarEditorModalProps> = ({
                 onClick={() => setTarget('character')}
                 className={`px-3 py-1.5 text-xs font-medium rounded-full transition-colors whitespace-nowrap truncate ${
                   target === 'character'
-                    ? 'bg-[#5446D9] text-white shadow-xs'
+                    ? 'bg-[var(--tk-accent)] text-white shadow-xs'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
                 }`}
               >
@@ -175,7 +180,7 @@ export const AvatarEditorModal: React.FC<AvatarEditorModalProps> = ({
                 onClick={() => setTarget('user')}
                 className={`px-3 py-1.5 text-xs font-medium rounded-full transition-colors whitespace-nowrap ${
                   target === 'user'
-                    ? 'bg-[#5446D9] text-white shadow-xs'
+                    ? 'bg-[var(--tk-accent)] text-white shadow-xs'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
                 }`}
               >
@@ -196,10 +201,10 @@ export const AvatarEditorModal: React.FC<AvatarEditorModalProps> = ({
                     setImgFailed(true);
                     setErrorMsg('That image link could not be loaded. Try uploading a file instead.');
                   }}
-                  className="w-24 h-24 rounded-full object-cover ring-4 ring-[#EEF0FF] dark:ring-[#27214C] shadow-md"
+                  className="w-24 h-24 rounded-full object-cover ring-4 ring-[var(--tk-accent-soft)] shadow-md"
                 />
               ) : (
-                <div className="w-24 h-24 rounded-full bg-[#EEF0FF] dark:bg-[#27214C] text-[#5446D9] dark:text-indigo-200 flex items-center justify-center text-2xl font-bold ring-4 ring-slate-100 dark:ring-slate-800/70">
+                <div className="w-24 h-24 rounded-full bg-[var(--tk-accent-soft)] text-[var(--tk-accent-text)] flex items-center justify-center text-2xl font-bold ring-4 ring-slate-100 dark:ring-slate-800/70">
                   {target === 'character' && thread ? (
                     getInitials(thread.title)
                   ) : (
@@ -212,7 +217,7 @@ export const AvatarEditorModal: React.FC<AvatarEditorModalProps> = ({
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
                 aria-label="Upload new photo"
-                className="absolute bottom-0 right-0 w-8 h-8 rounded-full bg-[#5446D9] hover:bg-[#4638C7] text-white shadow-md flex items-center justify-center ring-2 ring-white dark:ring-[#171429] transition-colors"
+                className="absolute bottom-0 right-0 w-8 h-8 rounded-full bg-[var(--tk-accent)] hover:bg-[var(--tk-accent-hover)] text-white shadow-md flex items-center justify-center ring-2 ring-white dark:ring-[var(--tk-card-bg)] transition-colors"
               >
                 <Camera className="w-4 h-4" />
               </button>
@@ -244,8 +249,8 @@ export const AvatarEditorModal: React.FC<AvatarEditorModalProps> = ({
             }}
             className={`border border-dashed rounded-2xl p-4 text-center transition-colors ${
               isDragging
-                ? 'border-[#5446D9] bg-[#EEF0FF] dark:bg-[#27214C]/60'
-                : 'border-indigo-200 dark:border-indigo-900/70 bg-[#F8F7FF] dark:bg-[#110E22]'
+                ? 'border-[var(--tk-accent)] bg-[var(--tk-accent-soft)]'
+                : 'border-[var(--tk-accent-border)] bg-[var(--tk-accent-soft)]/55 dark:bg-white/[0.03]'
             }`}
           >
             <input
@@ -259,7 +264,7 @@ export const AvatarEditorModal: React.FC<AvatarEditorModalProps> = ({
               type="button"
               disabled={isProcessing}
               onClick={() => fileInputRef.current?.click()}
-              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-[#5446D9] hover:bg-[#4638C7] disabled:opacity-60 rounded-full transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-[var(--tk-accent)] hover:bg-[var(--tk-accent-hover)] disabled:opacity-60 rounded-full transition-colors"
             >
               <Upload className="w-3.5 h-3.5" />
               {isProcessing ? 'Processing…' : 'Upload Image from Device'}
@@ -288,7 +293,7 @@ export const AvatarEditorModal: React.FC<AvatarEditorModalProps> = ({
                   if (e.key === 'Enter') handleApplyUrl();
                 }}
                 placeholder="https://example.com/portrait.jpg"
-                className="flex-1 min-w-0 h-9 px-3.5 text-xs rounded-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#110E22] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#5446D9]"
+                className="flex-1 min-w-0 h-9 px-3.5 text-xs rounded-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[var(--tk-accent)]"
               />
               <button
                 type="button"
@@ -297,6 +302,68 @@ export const AvatarEditorModal: React.FC<AvatarEditorModalProps> = ({
               >
                 Apply
               </button>
+            </div>
+          </div>
+
+          {/* App Color Theme Picker */}
+          <div className="pt-4 border-t border-slate-100 dark:border-slate-800/80 space-y-2.5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="flex items-center gap-1.5 text-xs font-medium text-slate-700 dark:text-slate-200">
+                <Palette className="w-3.5 h-3.5 text-[var(--tk-accent-text)]" />
+                App Color Theme
+              </span>
+              <span className="text-[11px] font-medium text-[var(--tk-accent-text)]">
+                {COLOR_THEMES.find((t) => t.id === colorTheme)?.name}
+              </span>
+            </div>
+
+            <div
+              role="radiogroup"
+              aria-label="App color theme"
+              className="grid grid-cols-4 sm:grid-cols-7 gap-2"
+            >
+              {COLOR_THEMES.map((theme) => {
+                const isSelected = theme.id === colorTheme;
+                return (
+                  <button
+                    key={theme.id}
+                    type="button"
+                    role="radio"
+                    aria-checked={isSelected}
+                    aria-label={`${theme.name} theme`}
+                    title={theme.name}
+                    onClick={() => onChangeColorTheme(theme.id)}
+                    className="group flex flex-col items-center gap-1.5 py-1 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--tk-accent)]"
+                  >
+                    <span
+                      style={{
+                        background: `linear-gradient(135deg, ${theme.backdropPreview} 0%, ${theme.backdropPreview} 46%, ${theme.swatch} 46%, ${theme.swatch} 100%)`,
+                        boxShadow: isSelected
+                          ? `0 0 0 2px #fff, 0 0 0 4px ${theme.swatch}`
+                          : undefined,
+                      }}
+                      className={`relative w-9 h-9 rounded-full flex items-center justify-center transition-transform ${
+                        isSelected
+                          ? 'scale-105'
+                          : 'ring-1 ring-slate-200 dark:ring-white/15 group-hover:scale-105'
+                      }`}
+                    >
+                      {isSelected && (
+                        <Check className="w-4 h-4 text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)] stroke-[3]" />
+                      )}
+                    </span>
+                    <span
+                      className={`text-[10px] leading-none whitespace-nowrap ${
+                        isSelected
+                          ? 'font-semibold text-slate-900 dark:text-white'
+                          : 'text-slate-500 dark:text-slate-400 group-hover:text-slate-800 dark:group-hover:text-slate-200'
+                      }`}
+                    >
+                      {theme.name}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
           </div>
 
@@ -313,7 +380,7 @@ export const AvatarEditorModal: React.FC<AvatarEditorModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="px-5 py-2 text-xs font-medium rounded-full bg-[#EEF0FF] dark:bg-[#27214C] text-[#4B3CC4] dark:text-indigo-200 hover:bg-[#E1E4FF] dark:hover:bg-[#322A60] transition-colors"
+              className="px-5 py-2 text-xs font-medium rounded-full bg-[var(--tk-accent-soft)] text-[var(--tk-accent-text)] hover:bg-[var(--tk-accent-soft-hover)] transition-colors"
             >
               Done
             </button>

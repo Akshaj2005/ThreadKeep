@@ -45,7 +45,7 @@ function renderHighlightedSegment(
   }
 }
 
-export const FormattedMessageText: React.FC<FormattedMessageTextProps> = ({
+const FormattedMessageTextComponent: React.FC<FormattedMessageTextProps> = ({
   content,
   highlightQuery,
   isActiveMatch,
@@ -55,7 +55,7 @@ export const FormattedMessageText: React.FC<FormattedMessageTextProps> = ({
   const paragraphs = content.split(/\n{2,}/);
   const italicClass =
     variant === 'on-indigo'
-      ? 'italic text-indigo-100/90'
+      ? 'italic text-white/85'
       : 'italic text-slate-600 dark:text-slate-300/90';
 
   return (
@@ -109,3 +109,5 @@ export const FormattedMessageText: React.FC<FormattedMessageTextProps> = ({
     </div>
   );
 };
+
+export const FormattedMessageText = React.memo(FormattedMessageTextComponent);

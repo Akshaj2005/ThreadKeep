@@ -1,4 +1,9 @@
 import { ArchiveStats, ChatThread } from '../types/chat';
+import {
+  ColorThemeId,
+  DEFAULT_COLOR_THEME,
+  isValidColorTheme,
+} from './themes';
 
 export interface WorkspaceSnapshot {
   format: 'threadkeep-workspace';
@@ -8,6 +13,7 @@ export interface WorkspaceSnapshot {
   stats: ArchiveStats;
   userAvatarUrl: string | null;
   theme: 'dark' | 'light';
+  colorTheme: ColorThemeId;
 }
 
 export function isWorkspaceSnapshot(data: unknown): data is WorkspaceSnapshot {
@@ -25,6 +31,7 @@ export function tryParseWorkspaceSnapshotText(text: string): WorkspaceSnapshot |
   try {
     const parsed = JSON.parse(text.trim());
     if (isWorkspaceSnapshot(parsed)) {
+      const rawColor = (parsed as unknown as Record<string, unknown>).colorTheme;
       return {
         format: 'threadkeep-workspace',
         version: 1,
@@ -35,6 +42,7 @@ export function tryParseWorkspaceSnapshotText(text: string): WorkspaceSnapshot |
         userAvatarUrl:
           typeof parsed.userAvatarUrl === 'string' ? parsed.userAvatarUrl : null,
         theme: parsed.theme === 'dark' ? 'dark' : 'light',
+        colorTheme: isValidColorTheme(rawColor) ? rawColor : DEFAULT_COLOR_THEME,
       };
     }
     return null;
@@ -48,6 +56,7 @@ export function exportWorkspaceSnapshot(payload: {
   stats: ArchiveStats;
   userAvatarUrl: string | null;
   isDark: boolean;
+  colorTheme: ColorThemeId;
 }): void {
   const snapshot: WorkspaceSnapshot = {
     format: 'threadkeep-workspace',
@@ -57,6 +66,7 @@ export function exportWorkspaceSnapshot(payload: {
     stats: payload.stats,
     userAvatarUrl: payload.userAvatarUrl,
     theme: payload.isDark ? 'dark' : 'light',
+    colorTheme: payload.colorTheme,
   };
 
   const dateStamp = new Date().toISOString().slice(0, 10);

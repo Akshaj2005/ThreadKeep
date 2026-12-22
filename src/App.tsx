@@ -16,8 +16,14 @@ import {
   exportWorkspaceSnapshot,
   WorkspaceSnapshot,
 } from './utils/workspaceBackup';
+import {
+  ColorThemeId,
+  DEFAULT_COLOR_THEME,
+  isValidColorTheme,
+} from './utils/themes';
 
 const THEME_STORAGE_KEY = 'threadkeep_theme';
+const COLOR_THEME_STORAGE_KEY = 'threadkeep_color_theme';
 const USER_AVATAR_STORAGE_KEY = 'threadkeep_user_avatar';
 
 interface UndoSnapshot {
@@ -86,6 +92,15 @@ export default function App() {
     }
   });
 
+  const [colorTheme, setColorTheme] = useState<ColorThemeId>(() => {
+    try {
+      const saved = localStorage.getItem(COLOR_THEME_STORAGE_KEY);
+      return isValidColorTheme(saved) ? saved : DEFAULT_COLOR_THEME;
+    } catch {
+      return DEFAULT_COLOR_THEME;
+    }
+  });
+
   useEffect(() => {
     document.documentElement.classList.toggle('dark', isDark);
     try {
@@ -94,6 +109,15 @@ export default function App() {
       // ignore
     }
   }, [isDark]);
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-color-theme', colorTheme);
+    try {
+      localStorage.setItem(COLOR_THEME_STORAGE_KEY, colorTheme);
+    } catch {
+      // ignore
+    }
+  }, [colorTheme]);
 
   useEffect(() => {
     let cancelled = false;
@@ -177,10 +201,10 @@ export default function App() {
     persistState(next.threads, next.stats);
   };
 
-  const showNotice = (msg: string) => {
+  const showNotice = (msg: string, durationMs = 4000) => {
     if (statusTimerRef.current) window.clearTimeout(statusTimerRef.current);
     setStatusMessage(msg);
-    statusTimerRef.current = window.setTimeout(() => setStatusMessage(null), 4000);
+    statusTimerRef.current = window.setTimeout(() => setStatusMessage(null), durationMs);
   };
 
   const handleExportWorkspace = () => {
@@ -190,6 +214,7 @@ export default function App() {
       stats,
       userAvatarUrl,
       isDark,
+      colorTheme,
     });
     showNotice('Workspace backup downloaded');
   };
@@ -208,6 +233,9 @@ export default function App() {
       handleSaveUserAvatar(snapshot.userAvatarUrl);
     }
     setIsDark(snapshot.theme === 'dark');
+    if (isValidColorTheme(snapshot.colorTheme)) {
+      setColorTheme(snapshot.colorTheme);
+    }
     persistState(snapshot.threads, nextStats);
     showNotice(`Restored ${snapshot.threads.length} ${snapshot.threads.length === 1 ? 'chat' : 'chats'} from workspace`);
   };
@@ -296,6 +324,10 @@ export default function App() {
   };
 
   const handleToggleBookmark = (chatId: string, messageId: string) => {
+    const targetThread = threads.find((t) => t.chatId === chatId);
+    const targetMsg = targetThread?.messages.find((m) => m.id === messageId);
+    const nextBookmarked = targetMsg ? !targetMsg.bookmarked : true;
+
     setThreads((prev) => {
       const updated = prev.map((t) => {
         if (t.chatId !== chatId) return t;
@@ -315,6 +347,8 @@ export default function App() {
       persistState(updated, stats);
       return updated;
     });
+
+    showNotice(nextBookmarked ? 'Message bookmarked' : 'Bookmark removed', 2200);
   };
 
   const handleUpdateBookmarkLabel = (
@@ -487,7 +521,7 @@ export default function App() {
     <div
       className={`${
         hasArchive ? 'fixed inset-0 h-[100dvh] w-full overflow-hidden' : 'min-h-screen'
-      } flex flex-col bg-gradient-to-br from-[#F7F6FF] via-[#ECE9FE] to-[#DAD4FC] dark:from-[#0C0A18] dark:via-[#120E24] dark:to-[#181333] text-slate-900 dark:text-slate-100`}
+      } flex flex-col tk-backdrop text-slate-900 dark:text-slate-100 transition-colors duration-200`}
     >
       {isLoadingInitial ? (
         <main className="flex-1 flex items-center justify-center p-6">
@@ -508,7 +542,7 @@ export default function App() {
                 type="button"
                 onClick={() => setIsDark((prev) => !prev)}
                 aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
-                className="w-9 h-9 rounded-full bg-white/80 dark:bg-[#171429] border border-white dark:border-indigo-950/60 text-slate-600 dark:text-slate-300 flex items-center justify-center shadow-xs transition-colors"
+                className="w-9 h-9 rounded-full bg-white/80 dark:bg-[var(--tk-card-bg)] border border-white dark:border-[var(--tk-accent-border)] text-slate-600 dark:text-slate-300 flex items-center justify-center shadow-xs transition-colors"
               >
                 {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
               </button>
@@ -531,7 +565,7 @@ export default function App() {
             />
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 pt-2 text-left">
-              <div className="bg-white/75 dark:bg-[#171429]/80 rounded-2xl p-5 border border-white/80 dark:border-indigo-950/50 space-y-1">
+              <div className="bg-white/75 dark:bg-[var(--tk-card-bg)]/85 rounded-2xl p-5 border border-white/80 dark:border-[var(--tk-accent-border)] space-y-1">
                 <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
                   Chronological Repair
                 </h3>
@@ -540,7 +574,7 @@ export default function App() {
                   every turn accurately by timestamp.
                 </p>
               </div>
-              <div className="bg-white/75 dark:bg-[#171429]/80 rounded-2xl p-5 border border-white/80 dark:border-indigo-950/50 space-y-1">
+              <div className="bg-white/75 dark:bg-[var(--tk-card-bg)]/85 rounded-2xl p-5 border border-white/80 dark:border-[var(--tk-accent-border)] space-y-1">
                 <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
                   Clean & Prune Logs
                 </h3>
@@ -549,7 +583,7 @@ export default function App() {
                   mistakes anytime.
                 </p>
               </div>
-              <div className="bg-white/75 dark:bg-[#171429]/80 rounded-2xl p-5 border border-white/80 dark:border-indigo-950/50 space-y-1">
+              <div className="bg-white/75 dark:bg-[var(--tk-card-bg)]/85 rounded-2xl p-5 border border-white/80 dark:border-[var(--tk-accent-border)] space-y-1">
                 <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
                   Instant Log Search
                 </h3>
@@ -609,7 +643,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => setMobileShowDetail(false)}
-                    className="pointer-events-auto inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-slate-900 dark:bg-[#5446D9] text-white text-xs font-medium shadow-[0_12px_32px_rgba(22,16,74,0.35)]"
+                    className="pointer-events-auto inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-slate-900 dark:bg-[var(--tk-accent)] text-white text-xs font-medium shadow-[0_12px_32px_rgba(22,16,74,0.35)]"
                   >
                     ← Back to chats
                   </button>
@@ -617,6 +651,7 @@ export default function App() {
               </div>
             ) : activeThread ? (
               <ChatViewport
+                key={activeThread.chatId}
                 thread={activeThread}
                 userAvatarUrl={userAvatarUrl}
                 focusedMessageId={focusedMessageId}
@@ -664,7 +699,7 @@ export default function App() {
           role="dialog"
           aria-modal="true"
         >
-          <div className="w-full max-w-md bg-white dark:bg-[#171429] border border-white/80 dark:border-indigo-950/60 rounded-[24px] shadow-2xl p-6 space-y-4">
+          <div className="w-full max-w-md bg-white dark:bg-[var(--tk-card-bg)] border border-white/80 dark:border-[var(--tk-accent-border)] rounded-[24px] shadow-2xl p-6 space-y-4">
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-full bg-red-50 dark:bg-red-950/50 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0">
@@ -754,7 +789,7 @@ export default function App() {
           <button
             type="button"
             onClick={handleUndoDelete}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#5446D9] text-white hover:bg-[#4638C7] transition-colors shrink-0"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[var(--tk-accent)] text-white hover:bg-[var(--tk-accent-hover)] transition-colors shrink-0"
           >
             <RotateCcw className="w-3 h-3" />
             Undo
@@ -784,12 +819,14 @@ export default function App() {
         </div>
       )}
 
-      {/* Profile Photo Editor Modal */}
+      {/* Profile Photo & Color Theme Modal */}
       {avatarEditorTarget && (
         <AvatarEditorModal
           thread={sidebarMode === 'chats' ? activeThread : null}
           userAvatarUrl={userAvatarUrl}
           initialTarget={avatarEditorTarget}
+          colorTheme={colorTheme}
+          onChangeColorTheme={setColorTheme}
           onClose={() => setAvatarEditorTarget(null)}
           onSaveCharacterAvatar={handleSaveCharacterAvatar}
           onSaveUserAvatar={handleSaveUserAvatar}

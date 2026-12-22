@@ -1,0 +1,6 @@
+{
+  "name": "ThreadKeep — Character.AI Backup Reader",
+  "description": "Upload, clean, organize, and search messy Character.AI chat backups in a clean messaging interface.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
